@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Cerita — Photography & Videography</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+    ============================================= */
+    :root {
+      --white:       #FFFFFF;
+      --off-white:   #F7F5F2;
+      --light-gray:  #EBEBEB;
+      --mid-gray:    #BBBBBB;
+      --text-muted:  #888888;
+      --text-body:   #4A4A4A;
+      --text-dark:   #1C1C1C;
+      --gold:        #C4A265;
+      --gold-light:  #D4B888;
+      --overlay:     rgba(28, 28, 28, 0.45);
+      --shadow-sm:   0 2px 12px rgba(0,0,0,0.07);
+      --shadow-md:   0 8px 32px rgba(0,0,0,0.10);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,0.13);
+      --radius:      4px;
+      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-sans:   'Montserrat', 'Segoe UI', sans-serif;
+      --transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    a { text-decoration: none; color: inherit; }
+
+    ul { list-style: none; }
+
+    /* =============================================
+       SCROLLBAR
+    ============================================= */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--off-white); }
+    ::-webkit-scrollbar-thumb { background: var(--mid-gray); border-radius: 10px; }
+
+    /* =============================================
+       NOISE TEXTURE OVERLAY (elegant grain)
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5vw;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow var(--transition);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.02em;
+    }
+    .nav-brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-dark); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.14em !important;
+      color: var(--white) !important;
+      background: var(--text-dark);
+      padding: 0.55rem 1.3rem;
+      border-radius: var(--radius);
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(14px);
+      z-index: 999;
+      padding: 2rem 5vw;
+      border-bottom: 1px solid var(--light-gray);
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-body);
+    }
+
+    /* =============================================
+       HERO / COVER SECTION
+    ============================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('Images/BG.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      animation: heroZoom 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,10,10,0.30) 0%,
+        rgba(10,10,10,0.55) 60%,
+        rgba(10,10,10,0.70) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 2rem;
+      animation: fadeUp 1.1s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1.1s 0.15s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1.1s 0.25s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.80);
+      max-width: 560px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.85;
+      animation: fadeUp 1.1s 0.35s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1.1s 0.45s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--text-dark);
+    }
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196,162,101,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.55);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.9);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: fadeUp 1.1s 0.6s ease both;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.55), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      60%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* =============================================
+       SECTION SHARED STYLES
+    ============================================= */
+    section { padding: 6rem 5vw; }
+    section:nth-child(even) { background: var(--off-white); }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    /* =============================================
+       ABOUT STRIP
+    ============================================= */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .about-image-wrap img { transition: transform 0.8s ease; }
+    .about-image-wrap:hover img { transform: scale(1.04); }
+
+    .about-image-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 65%; height: 65%;
+      border: 1.5px solid var(--gold);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .about-text .section-label { margin-bottom: 1.2rem; }
+    .about-desc {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.9;
+      margin-top: 1.4rem;
+      margin-bottom: 2rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+    .about-divider {
+      width: 40px; height: 1.5px;
+      background: var(--gold);
+      margin: 1.8rem 0;
+    }
+
+    /* =============================================
+       PORTFOLIO / GALLERY
+    ============================================= */
+    .portfolio { background: var(--white); }
+
+    .portfolio-filter {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 50px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      font-family: var(--font-sans);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--text-dark);
+      border-color: var(--text-dark);
+      color: var(--white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .gallery-grid .item:nth-child(1) { grid-row: span 2; }
+    .gallery-grid .item:nth-child(5) { grid-column: span 2; }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      aspect-ratio: 1;
+      background: var(--light-gray);
+    }
+    .gallery-item.tall { aspect-ratio: unset; }
+    .gallery-item.wide { aspect-ratio: 2/1; }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18,18,18,0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+    .gallery-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* Video badge */
+    .video-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+    .video-badge svg { width: 14px; height: 14px; fill: var(--text-dark); margin-left: 2px; }
+
+    /* =============================================
+       PRICE LIST / PACKAGES
+    ============================================= */
+    .pricing { background: var(--off-white); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 6px;
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+      overflow: hidden;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--light-gray);
+      transition: background var(--transition);
+    }
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-card:hover::before { background: var(--gold); }
+
+    .price-card.featured {
+      background: var(--text-dark);
+      border-color: var(--text-dark);
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-card.featured::before { background: var(--gold); }
+    .price-card.featured:hover { transform: translateY(-16px); }
+
+    .featured-badge {
+      position: absolute;
+      top: 1.6rem; right: 1.6rem;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+    }
+
+    .price-tier {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .price-card.featured .price-tier { color: var(--gold-light); }
+
+    .price-amount {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .price-card.featured .price-amount { color: var(--white); }
+
+    .price-currency {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 400;
+      vertical-align: super;
+      margin-right: 2px;
+    }
+
+    .price-period {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+    .price-card.featured .price-period { color: rgba(255,255,255,0.5); }
+
+    .price-divider {
+      width: 30px; height: 1px;
+      background: var(--light-gray);
+      margin-bottom: 1.6rem;
+    }
+    .price-card.featured .price-divider { background: rgba(255,255,255,0.2); }
+
+    .price-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2.2rem;
+    }
+    .price-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+    .price-card.featured .price-feature { color: rgba(255,255,255,0.78); }
+    .feature-icon {
+      width: 18px; height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      background: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .price-card.featured .feature-icon { background: rgba(255,255,255,0.12); }
+    .feature-icon svg { width: 9px; height: 9px; }
+    .feature-icon svg path { stroke: var(--gold); }
+    .price-card.featured .feature-icon svg path { stroke: var(--gold-light); }
+
+    .btn-book {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 1.5px solid var(--text-dark);
+      background: transparent;
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      transition: all var(--transition);
+    }
+    .btn-book:hover {
+      background: var(--text-dark);
+      color: var(--white);
+    }
+    .btn-book-featured {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+    }
+    .btn-book-featured:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    /* =============================================
+       FAQ & CARA PEMESANAN
+    ============================================= */
+    .faq-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4vw;
+      align-items: start;
+    }
+
+    .faq-group-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 1.1rem 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      gap: 1rem;
+    }
+    .accordion-question {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+    .accordion-icon {
+      width: 22px; height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+    .accordion-icon svg {
+      width: 10px; height: 10px;
+      stroke: var(--text-muted);
+      transition: transform var(--transition);
+    }
+    .accordion-item.open .accordion-icon {
+      background: var(--text-dark);
+      border-color: var(--text-dark);
+    }
+    .accordion-item.open .accordion-icon svg {
+      stroke: var(--white);
+      transform: rotate(45deg);
+    }
+    .accordion-answer {
+      display: none;
+      padding: 0 0 1.2rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+    .accordion-item.open .accordion-answer { display: block; }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step-item {
+      display: flex;
+      gap: 1.2rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--light-gray);
+      line-height: 1;
+      min-width: 30px;
+    }
+    .step-content {}
+    .step-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       TESTIMONIAL / QUOTE STRIP
+    ============================================= */
+    .quote-strip {
+      background: var(--text-dark);
+      padding: 5rem 5vw;
+      text-align: center;
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 0.5;
+      margin-bottom: 1.5rem;
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255,255,255,0.88);
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+    .quote-author {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* =============================================
+       FOOTER / CONTACT
+    ============================================= */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.65);
+      padding: 5rem 5vw 2.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3vw;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand-name span { color: var(--gold); }
+    .footer-brand-desc {
+      font-size: 0.8rem;
+      line-height: 1.85;
+      max-width: 280px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.7rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.75rem;
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .social-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .footer-col-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0.9rem;
+    }
+    .footer-contact-item svg {
+      width: 14px; height: 14px;
+      min-width: 14px;
+      stroke: var(--gold);
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* WhatsApp FAB */
+    .wa-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25D366;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.65rem 1.2rem 0.65rem 0.8rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .wa-fab:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.45);
+    }
+    .wa-fab svg {
+      width: 20px; height: 20px;
+      fill: var(--white);
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+      .about-image-wrap { max-width: 460px; }
+      .about-image-wrap::after { display: none; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid .item:nth-child(1) { grid-row: span 1; }
+      .gallery-grid .item:nth-child(5) { grid-column: span 1; }
+      .gallery-item.tall { aspect-ratio: 1; }
+      .gallery-item.wide { aspect-ratio: 1; }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+
+      .faq-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      section { padding: 4rem 5vw; }
+
+      .hero-title { font-size: 2.8rem; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .wa-fab span { display: none; }
+      .wa-fab { padding: 0.8rem; border-radius: 50%; }
+    }
+
+    /* =============================================
+       SCROLL REVEAL ANIMATION
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================
+       NAVIGATION
+  ========================= -->
+  <nav class="nav" id="navbar">
+    <a href="#" class="nav-brand">Ruang<span>.</span>Cerita</a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#portfolio">Portofolio</a></li>
+      <li><a href="#pricing">Paket</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://wa.me/6281234567890" target="_blank" class="nav-cta">Hubungi Kami</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="closeMenu()">Tentang</a>
+    <a href="#portfolio" onclick="closeMenu()">Portofolio</a>
+    <a href="#pricing" onclick="closeMenu()">Paket</a>
+    <a href="#faq" onclick="closeMenu()">FAQ</a>
+    <a href="https://wa.me/6281234567890" target="_blank">Hubungi Kami →</a>
+  </div>
+
+
+  <!-- ========================
+       HERO SECTION
+  ========================= -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Photography & Videography Studio</p>
+      <h1 class="hero-title">Ruang <em>Cerita</em></h1>
+      <p class="hero-desc">Mengabadikan setiap momen berharga dengan sentuhan visual yang estetik, hangat, dan penuh makna — karena setiap foto adalah cerita yang layak untuk dikenang.</p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn btn-primary">Lihat Portofolio</a>
+        <a href="#pricing" class="btn btn-outline">Lihat Paket Harga</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       ABOUT SECTION
+  ========================= -->
+  <section id="about" style="background: var(--white);">
+    <div class="about">
+      <div class="about-image-wrap reveal">
+        <img
+          src="Images/BG 2.jpg"
+          alt="Ruang Cerita Photography"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-text reveal reveal-delay-1">
+        <p class="section-label">Tentang Studio</p>
+        <h2 class="section-title">Kami hadir untuk <em>mengabadikan</em> momen Anda</h2>
+        <div class="about-divider"></div>
+        <p class="about-desc">
+          Ruang Cerita hadir untuk mengabadikan setiap momen berharga dengan sentuhan visual yang estetik, hangat, dan penuh makna. Melalui layanan photography profesional, kami menyediakan berbagai pilihan paket yang fleksibel sesuai kebutuhan, mulai dari prewedding, wedding, wisuda, event, hingga sesi personal.
+          <br><br>
+          Portofolio kami menampilkan hasil karya terbaik sebagai gambaran kualitas, konsep, dan karakter visual yang kami tawarkan. Bersama Ruang Cerita, setiap foto bukan hanya sekadar gambar, tetapi cerita yang dapat dikenang sepanjang waktu.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Sesi Selesai</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Tahun Berpengalaman</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Kepuasan Klien</div>
+          </div>
+        </div>
+        <a href="#portfolio" class="btn btn-primary" style="display:inline-flex; background: var(--text-dark); color: var(--white);">
+          Lihat Hasil Karya
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       PORTFOLIO / GALLERY
+  ========================= -->
+  <section id="portfolio" class="portfolio">
+    <div class="section-header reveal">
+      <p class="section-label">Hasil Karya</p>
+      <h2 class="section-title">Portofolio <em>Pilihan</em></h2>
+      <p class="section-subtitle">Setiap karya mencerminkan komitmen kami terhadap kualitas dan estetika — dari prewedding yang romantis hingga event yang penuh energi.</p>
+    </div>
+
+    <div class="portfolio-filter reveal">
+      <button class="filter-btn active">Semua</button>
+      <button class="filter-btn">Prewedding</button>
+      <button class="filter-btn">Wedding</button>
+      <button class="filter-btn">Wisuda</button>
+      <button class="filter-btn">Event</button>
+      <button class="filter-btn">Personal</button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Item 1 — tall (spans 2 rows) -->
+      <div class="gallery-item tall item reveal" style="aspect-ratio: unset; grid-row: span 2;">
+        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=80" alt="Prewedding" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Prewedding</span>
+          <p class="gallery-name">Love in Golden Hour</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&q=80" alt="Wisuda" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Wisuda</span>
+          <p class="gallery-name">Graduation Day</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Wedding" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Wedding</span>
+          <p class="gallery-name">Sacred Moment</p>
+        </div>
+        <div class="video-badge">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Event" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Event</span>
+          <p class="gallery-name">Corporate Gathering</p>
+        </div>
+      </div>
+
+      <!-- Item 5 — wide (spans 2 cols) -->
+      <div class="gallery-item wide item reveal reveal-delay-2" style="aspect-ratio: unset; grid-column: span 2; aspect-ratio: 2/1;">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1200&q=80" alt="Prewedding Outdoor" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Prewedding</span>
+          <p class="gallery-name">Outdoor Romantic Session</p>
+        </div>
+        <div class="video-badge">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=600&q=80" alt="Personal" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Personal</span>
+          <p class="gallery-name">Studio Portrait</p>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?w=600&q=80" alt="Wedding" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Wedding</span>
+          <p class="gallery-name">The First Dance</p>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Wisuda" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-tag">Wisuda</span>
+          <p class="gallery-name">Academic Achievement</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       QUOTE STRIP
+  ========================= -->
+  <div class="quote-strip">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Setiap foto bukan hanya sekadar gambar, tetapi cerita yang dapat dikenang sepanjang waktu.</p>
+    <p class="quote-author">— Ruang Cerita Studio</p>
+  </div>
+
+
+  <!-- ========================
+       PRICING / PACKAGES
+  ========================= -->
+  <section id="pricing" class="pricing">
+    <div class="section-header reveal">
+      <p class="section-label">Paket Jasa</p>
+      <h2 class="section-title">Pilih Paket yang <em>Tepat</em></h2>
+      <p class="section-subtitle">Semua paket sudah termasuk sesi fotografi profesional dengan hasil editing terbaik. Hubungi kami untuk konsultasi gratis.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="price-card reveal">
+        <p class="price-tier">Paket Basic</p>
+        <div class="price-amount">
+          <span class="price-currency">Rp</span>250.000
+        </div>
+        <p class="price-period">per sesi / per hari</p>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            20 Foto Editan Premium
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Liputan Fotografi / Videografi
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            All Files via Google Drive
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Konsultasi Pra-Sesi
+          </li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20tertarik%20dengan%20Paket%20Basic" target="_blank" class="btn-book">Pesan Sekarang</a>
+      </div>
+
+      <!-- Silver (Featured) -->
+      <div class="price-card featured reveal reveal-delay-1">
+        <span class="featured-badge">Terpopuler</span>
+        <p class="price-tier">Paket Silver</p>
+        <div class="price-amount" style="color: var(--white);">
+          <span class="price-currency">Rp</span>300.000
+        </div>
+        <p class="price-period" style="color: rgba(255,255,255,0.45);">per sesi / per hari</p>
+        <div class="price-divider" style="background: rgba(255,255,255,0.15);"></div>
+        <ul class="price-features">
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            30 Foto Editan Premium
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Liputan Fotografi / Videografi
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            High Quality Cetak 1 Foto
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Google Drive Link
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Konsultasi Pra-Sesi
+          </li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20tertarik%20dengan%20Paket%20Silver" target="_blank" class="btn-book btn-book-featured">Pesan Sekarang</a>
+      </div>
+
+      <!-- Gold -->
+      <div class="price-card reveal reveal-delay-2">
+        <p class="price-tier">Paket Gold</p>
+        <div class="price-amount">
+          <span class="price-currency">Rp</span>400.000
+        </div>
+        <p class="price-period">per sesi / per hari</p>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            50 Foto Editan Premium
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Premium Short Video / Reels
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Liputan Fotografi Penuh
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Google Drive Link
+          </li>
+          <li class="price-feature">
+            <span class="feature-icon">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Konsultasi + Konsep Visual
+          </li>
+        </ul>
+        <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20tertarik%20dengan%20Paket%20Gold" target="_blank" class="btn-book">Pesan Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       FAQ & CARA PEMESANAN
+  ========================= -->
+  <section id="faq" style="background: var(--white);">
+    <div class="section-header reveal">
+      <p class="section-label">FAQ & Pemesanan</p>
+      <h2 class="section-title">Cara <em>Booking</em> & Pertanyaan Umum</h2>
+      <p class="section-subtitle">Semua yang perlu Anda ketahui sebelum memesan sesi bersama kami.</p>
+    </div>
+
+    <div class="faq-wrapper">
+      <!-- Cara Pemesanan (Steps) -->
+      <div class="reveal">
+        <p class="faq-group-title">📋 Cara Pemesanan</p>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-number">01</span>
+            <div class="step-content">
+              <p class="step-title">Hubungi & Diskusi</p>
+              <p class="step-desc">Hubungi kami melalui WhatsApp atau Instagram. Ceritakan kebutuhan Anda — jenis sesi, tanggal, lokasi, dan paket yang diminati.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-number">02</span>
+            <div class="step-content">
+              <p class="step-title">Booking & Down Payment</p>
+              <p class="step-desc">Konfirmasi sesi dengan membayar DP sebesar 50% dari total paket. Tanggal baru terkonfirmasi setelah DP diterima.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-number">03</span>
+            <div class="step-content">
+              <p class="step-title">Penjadwalan & Briefing</p>
+              <p class="step-desc">Kami akan mengirimkan detail sesi beserta panduan persiapan (outfit, lokasi, konsep) 2–3 hari sebelum hari-H.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-number">04</span>
+            <div class="step-content">
+              <p class="step-title">Sesi Foto & Video</p>
+              <p class="step-desc">Pelaksanaan sesi sesuai jadwal. Pelunasan dilakukan di hari-H sebelum sesi dimulai.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-number">05</span>
+            <div class="step-content">
+              <p class="step-title">Pengiriman Hasil</p>
+              <p class="step-desc">Hasil foto/video dikirim via Google Drive dalam 5–7 hari kerja setelah sesi selesai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="reveal reveal-delay-1">
+        <p class="faq-group-title">❓ Pertanyaan Umum</p>
+
+        <div class="accordion-item open">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Berapa lama waktu pengerjaan editing?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Waktu pengerjaan editing standar adalah <strong>5–7 hari kerja</strong> setelah sesi selesai. Untuk kebutuhan mendesak, tersedia layanan ekspres 2–3 hari dengan biaya tambahan. Kami akan selalu memberikan update progres kepada Anda.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Berapa kali boleh melakukan revisi?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Setiap paket mendapatkan <strong>2x revisi minor</strong> (penyesuaian tone/brightness). Revisi besar atau perubahan konsep dikenakan biaya tambahan yang telah disepakati. Permintaan revisi harus diajukan maksimal 3 hari setelah file diterima.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Apakah bisa pindah jadwal setelah booking?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Reschedule dapat dilakukan maksimal <strong>H-3 sebelum sesi</strong> tanpa biaya tambahan (1x reschedule gratis). Pembatalan di bawah H-3 mengakibatkan DP tidak dapat dikembalikan. Pembatalan mendadak pada hari-H dikenakan biaya penuh.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Apakah melayani event di luar kota?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Ya, kami melayani event di luar kota. Biaya transportasi, akomodasi, dan konsumsi ditanggung oleh klien atau disepakati bersama di awal. Hubungi kami untuk diskusi lebih lanjut mengenai kebutuhan Anda.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Format file apa yang dikirimkan?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Foto dikirim dalam format <strong>JPEG resolusi tinggi</strong> (min. 4000px sisi terpanjang). Video dalam format MP4 H.264. Semua file tersedia di Google Drive selama <strong>30 hari</strong> — pastikan sudah diunduh sebelum link kedaluwarsa.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span class="accordion-question">Apakah Ruang Cerita menyediakan makeup artist?</span>
+            <span class="accordion-icon">
+              <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2v8M2 6h8"/>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-answer">
+            Kami memiliki rekanan MUA (Makeup Artist) dan stylist profesional yang dapat direkomendasikan. Biaya MUA bersifat terpisah dari paket foto. Informasikan kebutuhan Anda saat diskusi awal agar kami dapat membantu koordinasinya.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================
+       FOOTER
+  ========================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand-name">Ruang<span>.</span>Cerita</p>
+        <p class="footer-brand-desc">Photography & Videografi Studio yang hadir untuk mengabadikan setiap momen berharga dengan sentuhan visual yang estetik dan penuh makna.</p>
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="https://instagram.com/ruangcerita" target="_blank" class="social-link" title="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" class="social-link" title="TikTok">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+            </svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6281234567890" target="_blank" class="social-link" title="WhatsApp">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Navigasi</p>
+        <ul class="footer-links">
+          <li><a href="#about">Tentang Studio</a></li>
+          <li><a href="#portfolio">Portofolio</a></li>
+          <li><a href="#pricing">Paket Harga</a></li>
+          <li><a href="#faq">FAQ & Pemesanan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Kontak</p>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          +62 812-3456-7890
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+          hello@ruangcerita.id
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Madura, Jawa Timur, Indonesia
+        </div>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20ingin%20konsultasi%20mengenai%20sesi%20foto" target="_blank"
+          style="display:inline-flex; align-items:center; gap:0.5rem; margin-top:1rem; background:#25D366; color:white; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.4rem; border-radius:50px; transition:all 0.35s ease;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Chat WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Ruang Cerita Studio. All rights reserved.</p>
+      <p class="footer-copy" style="font-style:italic; font-family: var(--font-serif);">Every moment deserves to be remembered.</p>
+    </div>
+  </footer>
+
+
+  <!-- ========================
+       WHATSAPP FAB
+  ========================= -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Ruang%20Cerita%2C%20saya%20ingin%20booking%20sesi%20foto" target="_blank" class="wa-fab" title="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+    <span>Chat Sekarang</span>
+  </a>
+
+
+  <!-- ========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    /* --- Navbar scroll effect --- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* --- Mobile menu --- */
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileNav').classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      const nav = document.getElementById('navbar');
+      const mobileNav = document.getElementById('mobileNav');
+      if (!nav.contains(e.target)) mobileNav.classList.remove('open');
+    });
+
+    /* --- Accordion --- */
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* --- Portfolio filter (visual only) --- */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    /* --- Scroll reveal --- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* --- Smooth active nav highlight on scroll --- */
+    const sections = document.querySelectorAll('section[id], footer');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = 'var(--text-dark)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
